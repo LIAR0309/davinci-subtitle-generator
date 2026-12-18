@@ -1,33 +1,35 @@
 # DaVinci Resolve Text+ Subtitle Generator
 
+[English](README.md) | [日本語](README.ja.md)
+
 [![CI](https://github.com/LIAR0309/davinci-subtitle-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/LIAR0309/davinci-subtitle-generator/actions/workflows/ci.yml)
 
-音声またはSRTから、DaVinci Resolveのタイムラインへ設定済み`Text+`字幕を自動配置するWindows中心の制作自動化ツールです。
+A Windows-focused production automation tool that automatically places pre-configured `Text+` subtitles onto a DaVinci Resolve timeline from audio or SRT.
 
 ## Overview
 
-動画編集で繰り返し発生する「文字起こし、SRT整形、字幕クリップ作成、フォント/縁取り/位置調整」を、Python scriptsとJSON設定へまとめています。SRTだけを変換する構成と、faster-whisperで音声から一気に生成する構成の両方を利用できます。
+It consolidates the repetitive video-editing work of "transcription, SRT formatting, subtitle clip creation, and font/outline/position adjustment" into Python scripts and JSON configuration. You can use either a setup that only converts SRT, or a setup that generates subtitles directly from audio with faster-whisper.
 
 ## Problem
 
-字幕を1件ずつ`Text+`へ貼り、開始位置、長さ、改行、フォント、縁取りを揃える作業は時間がかかり、長尺動画ではミスも増えます。
+Pasting subtitles into `Text+` one by one and aligning their start position, duration, line breaks, font, and outline takes time, and mistakes increase on long-form videos.
 
 ## Solution
 
-SRTのtimestampをtimeline frameへ変換し、各字幕に対応する`Text+` clipを挿入します。音声入力時は別processのfaster-whisperでSRTを生成してから同じpipelineへ渡すため、認識処理とResolve操作を分離して障害を切り分けられます。
+It converts SRT timestamps to timeline frames and inserts a `Text+` clip for each subtitle. For audio input, faster-whisper running in a separate process generates the SRT first and passes it to the same pipeline, so recognition processing and Resolve operations are separated and faults can be isolated.
 
 ## Features
 
 | Feature | Detail |
 | --- | --- |
-| SRT → Text+ | timestampに合わせてtimelineへsubtitle clipを作成 |
-| Audio → subtitle | faster-whisperで音声/動画をSRT化して連続処理 |
-| CPU / CUDA | `device`と`compute_type`をJSONで選択 |
-| Styling | font、size、tracking、line spacing、position、outline、shadow |
-| Text processing | 自動改行、最短尺、clip末尾gapを設定 |
-| Presets | effect/font presetとText+ template生成を補助 |
-| Installation | ResolveのUtility scripts directoryへ配置するPowerShell installer |
-| Diagnostics | writable log directoryと処理結果log |
+| SRT → Text+ | Creates subtitle clips on the timeline aligned to timestamps |
+| Audio → subtitle | Converts audio/video to SRT with faster-whisper and processes it continuously |
+| CPU / CUDA | Select `device` and `compute_type` in JSON |
+| Styling | font, size, tracking, line spacing, position, outline, shadow |
+| Text processing | Configure automatic line wrapping, minimum duration, and clip-end gap |
+| Presets | Assists with effect/font presets and Text+ template generation |
+| Installation | PowerShell installer that places files in Resolve's Utility scripts directory |
+| Diagnostics | Writable log directory and processing-result log |
 
 ## Architecture
 
